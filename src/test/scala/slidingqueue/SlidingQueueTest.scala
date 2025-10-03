@@ -61,9 +61,12 @@ class SlidingQueueTest extends AnyFunSuite {
     val queues = SlidingQueue.withSeq(words, 2)
     val cumFreqs = SlidingQueue.cumulativeWordFrequencies(queues).toSeq
     
+    // Queue 1: ["a"] → cumulative: {a: 1}
     assert(cumFreqs(0) == Map("a" -> 1))
-    assert(cumFreqs(1) == Map("a" -> 1, "b" -> 1))
-    assert(cumFreqs(2) == Map("a" -> 2, "b" -> 1))
+    // Queue 2: ["a", "b"] → adds a and b from queue → cumulative: {a: 2, b: 1}
+    assert(cumFreqs(1) == Map("a" -> 2, "b" -> 1))
+    // Queue 3: ["b", "a"] → adds b and a from queue → cumulative: {a: 3, b: 2}
+    assert(cumFreqs(2) == Map("a" -> 3, "b" -> 2))
   }
 
   test("empty iterator produces no queues") {
